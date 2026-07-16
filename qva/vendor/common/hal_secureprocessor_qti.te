@@ -59,3 +59,10 @@ hal_attribute_service(vendor_hal_secureprocessor, vendor_hal_secureprocessor_aid
 
 # Properties for configuring process startup
 get_prop(vendor_hal_secureprocessor_qti, vendor_secureprocessor_start_prop)
+
+# Allow AIDL based vendor_hal_secureprocessor communication with servicemanager to terminate service
+# after usecase end.
+binder_call(vendor_hal_secureprocessor_qti, servicemanager)
+
+# Allow servicemanager to call vendor_hal_secureprocessor for lazy hal lifecycle management
+binder_call(servicemanager, vendor_hal_secureprocessor_qti)

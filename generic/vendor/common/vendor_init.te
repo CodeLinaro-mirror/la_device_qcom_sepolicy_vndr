@@ -134,4 +134,7 @@ set_prop(vendor_init, vendor_secureprocessor_start_prop)
 set_prop(vendor_init, vendor_trustedui_listener_enabled_prop)
 set_prop(vendor_init, vendor_trustedui_listener_start_prop)
 set_prop(vendor_init, vendor_trustedui_start_prop)
+set_prop(vendor_init, vendor_c2pa_listener_enabled_prop)
+set_prop(vendor_init, vendor_c2pa_listener_start_prop)
+set_prop(vendor_init, vendor_c2pa_start_prop)
 

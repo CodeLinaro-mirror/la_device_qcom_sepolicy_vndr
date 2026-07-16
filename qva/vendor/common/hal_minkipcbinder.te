@@ -12,10 +12,17 @@ init_daemon_domain(vendor_hal_minkipcbinder_default)
 binder_call(vendor_hal_minkipcbinder_client, vendor_hal_minkipcbinder_server)
 binder_call(vendor_hal_minkipcbinder_server, vendor_hal_minkipcbinder_client)
 
-#Allow aidl based minkipcbinder_hal communication
+# Allow aidl based minkipcbinder_hal communication
 hal_attribute_service(vendor_hal_minkipcbinder, vendor_hal_minkipcbinder_service)
 binder_call(vendor_hal_minkipcbinder_server, servicemanager)
 
-#Allow aidl service to connect and write to ssgtzd socket
+# Allow aidl service to connect and write to ssgtzd socket
 unix_socket_connect(vendor_hal_minkipcbinder_default, vendor_ssgtzd, vendor_ssgtzd)
+
+# Allow AIDL based vendor_hal_minkipcbinder communication with servicemanager to allow service to
+# terminate after usecase end.
+binder_call(vendor_hal_minkipcbinder_default, servicemanager)
+
+# Allow servicemanager to call vendor_hal_minkipcbinder for lazy hal lifecycle management
+binder_call(servicemanager, vendor_hal_minkipcbinder_default)
 
