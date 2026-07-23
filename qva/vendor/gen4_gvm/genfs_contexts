@@ -1,2 +1,5 @@
 # copyright (c) 2023 Qualcomm Innovation Center, Inc. All rights reserved.
 # SPDX-License-Identifier: BSD-3-Clause-Clear
+# GVM gen4 platform: virtio_net at MMIO base 0x1b018000, virtio index 50
+# Update if hardware base address or virtio enumeration order changes
+genfscon sysfs /devices/platform/vdevs/1b018000.virtio_net/virtio50/net/eth0 u:object_r:sysfs_net:s0
