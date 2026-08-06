@@ -39,3 +39,6 @@ allow vendor_init vendor_dmabuf_system_heap_device:chr_file { ioctl open read wr
 allow vendor_init video_device:chr_file { ioctl open read relabelfrom relabelto write };
 allowxperm vendor_init kmsg_device:chr_file ioctl { 0x5401 };
 allow vendor_init kmsg_device:chr_file ioctl;
+
+# esplash DRM access for early splash screen
+allow vendor_init graphics_device:chr_file { ioctl open read write getattr };
