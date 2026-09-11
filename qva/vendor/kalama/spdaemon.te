@@ -1,0 +1,5 @@
+# Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
+# SPDX-License-Identifier: BSD-3-Clause-Clear
+
+allow vendor_spdaemon hal_system_suspend_service:service_manager find;
+binder_call(vendor_spdaemon, system_suspend_server)
