@@ -25,8 +25,8 @@
 # OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN
 # IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
-# Changes from Qualcomm Innovation Center are provided under the following license:
-# Copyright (c) 2023 Qualcomm Innovation Center, Inc. All rights reserved.
+# Changes from Qualcomm Technologies, Inc. are provided under the following license:
+# Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
 # SPDX-License-Identifier: BSD-3-Clause-Clear
 
 #for vendor_qti_init_shell to configfs permission
@@ -47,3 +47,5 @@ set_prop(vendor_qti_init_shell,ctl_stop_prop);
 
 #for vendor_qti_init to proc permission
 allow vendor_qti_init_shell proc_page_cluster:file w_file_perms;
+
+allow vendor_qti_init_shell vendor_sysfs_battery_supply:file setattr;
