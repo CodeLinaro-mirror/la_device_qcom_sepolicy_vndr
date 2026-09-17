@@ -19,5 +19,21 @@ allow vendor_qcarcam_edrm_rvc hwservicemanager:binder call;
 allow vendor_qcarcam_edrm_rvc hwservicemanager_prop:file { getattr map open read };
 allow vendor_qcarcam_edrm_rvc vendor_sysfs_kgsl:file { getattr open read };
 allow vendor_qcarcam_edrm_rvc vendor_sysfs_kpi:file w_file_perms;
+allow vendor_qcarcam_edrm_rvc device:chr_file { append read write open ioctl getattr };
+allow vendor_qcarcam_edrm_rvc sysfs:file read;
+allow vendor_qcarcam_edrm_rvc sysfs:file open;
+allow vendor_qcarcam_edrm_rvc sysfs:file write;
+allow vendor_qcarcam_edrm_rvc sysfs:file getattr;
+allow vendor_qcarcam_edrm_rvc vendor_early_services:dir search;
+allow vendor_qcarcam_edrm_rvc vendor_sysfs_bootkpi:dir search;
+allow vendor_qcarcam_edrm_rvc vendor_sysfs_bootkpi:file { open write };
+allow vendor_qcarcam_edrm_rvc vendor_dmabuf_system_heap_device:chr_file { ioctl open read relabelto };
+allow vendor_qcarcam_edrm_rvc tmpfs:sock_file  { create getattr setattr unlink write };
+allow vendor_qcarcam_edrm_rvc socket_device:sock_file create;
+allow vendor_qcarcam_edrm_rvc socket_device:sock_file unlink;
+allow vendor_qcarcam_edrm_rvc socket_device:sock_file write;
+
+
+
 # allows qcarcam_rvc access kmsg node in userdebug mode
 userdebug_or_eng(`allow vendor_qcarcam_edrm_rvc kmsg_device:chr_file rw_file_perms;')
