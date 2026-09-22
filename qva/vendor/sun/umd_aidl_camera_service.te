@@ -47,3 +47,7 @@ allow vendor_umd_camera_service device:dir {read watch};
 
 allow vendor_umd_camera_service vendor_dmabuf_system_heap_device:chr_file r_file_perms;
 allow vendor_umd_camera_service vendor_membuf_dev:chr_file r_file_perms;
+
+#Allow video driver running in vendor_umd_camera_service context
+#to access GPU device /dev/kgsl-3d0 for Vulkan-based H264 encoding
+allow vendor_umd_camera_service gpu_device:chr_file rw_file_perms;
