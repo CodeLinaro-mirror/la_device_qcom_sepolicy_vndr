@@ -88,6 +88,8 @@ use_shsusrd_socket(vendor_nicmd)
 # Allow nicmd to use shsusrd properties
 set_prop(vendor_nicmd, vendor_data_shsusr_prop)
 set_prop(vendor_nicmd, vendor_data_qmipriod_prop)
+set_prop(vendor_nicmd, vendor_data_reserved_rmnet_prop)
+get_prop(vendor_nicmd, vendor_data_reserved_rmnet_prop)
 
 # Allow Netd AIDL access
 binder_call(vendor_nicmd, netd)
