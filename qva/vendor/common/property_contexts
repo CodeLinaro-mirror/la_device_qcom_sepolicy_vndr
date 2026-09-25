@@ -198,3 +198,6 @@ vendor.car.hiber                            u:object_r:vendor_hiber_prop:s0
 
 #drm_smmu Property
 persist.vendor.drm.smmu                     u:object_r:vendor_drm_smmu_prop:s0
+
+persist.vendor.service.bt.a2dp.sink         u:object_r:vendor_bluetooth_prop:s0
+persist.vendor.btstack.enable.splita2dp     u:object_r:vendor_bluetooth_prop:s0
