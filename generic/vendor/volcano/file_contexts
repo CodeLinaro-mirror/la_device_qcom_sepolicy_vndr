@@ -326,4 +326,5 @@
 
 # Audio files
 /(vendor|system/vendor)/bin/hw/vendor\.qti\.hardware\.AGMIPC@1\.0-service          u:object_r:vendor_agmservice_qti_exec:s0
+/vendor/bin/agm_ls_be                                                               u:object_r:vendor_agm_ls_be_qti_exec:s0
 /vendor/bin/agmcap    u:object_r:vendor_tdm_output_clock_exec:s0
