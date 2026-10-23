@@ -1,0 +1,50 @@
+# Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
+# SPDX-License-Identifier: BSD-3-Clause-Clear
+
+# Domain for the AGM local-socket backend daemon.
+type vendor_agm_ls_be_qti, domain;
+type vendor_agm_ls_be_qti_exec, exec_type, vendor_file_type, file_type;
+
+init_daemon_domain(vendor_agm_ls_be_qti)
+
+# AGM HIDL service client communication.
+hwbinder_use(vendor_agm_ls_be_qti)
+get_prop(vendor_agm_ls_be_qti, hwservicemanager_prop)
+hal_client_domain(vendor_agm_ls_be_qti, hal_audio)
+
+# AGM device and shared-memory access.
+allow vendor_agm_ls_be_qti vendor_agm_device:chr_file rw_file_perms;
+allow vendor_agm_ls_be_qti dmabuf_system_heap_device:chr_file r_file_perms;
+allow vendor_agm_ls_be_qti vendor_dmabuf_audio_ml_heap_device:chr_file r_file_perms;
+
+# AGM crash/SSR and boot KPI nodes.
+allow vendor_agm_ls_be_qti vendor_sysfs_agm:file rw_file_perms;
+allow vendor_agm_ls_be_qti vendor_sysfs_agm:dir r_dir_perms;
+allow vendor_agm_ls_be_qti vendor_sysfs_adsp_ssr:file w_file_perms;
+allow vendor_agm_ls_be_qti vendor_sysfs_bootkpi:file { open read write };
+allow vendor_agm_ls_be_qti vendor_sysfs_bootkpi:dir search;
+
+# AGM service communication and audio data.
+allow vendor_agm_ls_be_qti self:qipcrtr_socket create_socket_perms_no_ioctl;
+allow vendor_agm_ls_be_qti vendor_audio_data_file:dir w_dir_perms;
+allow vendor_agm_ls_be_qti vendor_audio_data_file:file create_file_perms;
+
+# Audio threads may require real-time scheduling.
+allow vendor_agm_ls_be_qti self:global_capability_class_set sys_nice;
+
+# Required generic system access used by the AGM backend.
+allow vendor_agm_ls_be_qti sysfs:file { open read write getattr };
+allow vendor_agm_ls_be_qti sysfs:dir { open read search };
+allow vendor_agm_ls_be_qti kmsg_device:chr_file { open append getattr ioctl };
+
+# The backend creates and removes /dev/socket/agm/ipc and ipc_cb.
+allow vendor_agm_ls_be_qti socket_device:dir { write add_name remove_name };
+allow vendor_agm_ls_be_qti socket_device:sock_file { create getattr setattr unlink write };
+
+userdebug_or_eng(`
+  get_prop(vendor_agm_ls_be_qti, vendor_audio_debug_prop)
+  get_prop(vendor_agm_ls_be_qti, vendor_pd_locater_dbg_prop)
+  allow vendor_agm_ls_be_qti vendor_data_file:file r_file_perms;
+  allow vendor_agm_ls_be_qti proc_sysrq:file rw_file_perms;
+  allow vendor_agm_ls_be_qti debugfs:dir r_dir_perms;
+')
