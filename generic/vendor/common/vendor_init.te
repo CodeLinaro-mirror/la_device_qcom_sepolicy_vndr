@@ -125,3 +125,7 @@ set_prop(vendor_init, vendor_persist_rcs_prop)
 
 # Allow access to camera properties
 set_prop(vendor_init, vendor_camera_prop)
+
+# Allow vendor_init to set reserved_rmnet property
+set_prop(vendor_init, vendor_data_reserved_rmnet_prop)
+
