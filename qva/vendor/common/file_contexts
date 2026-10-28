@@ -427,6 +427,8 @@
 
 #automs file
 /data/vendor/automs(/.*)?                                                        u:object_r:vendor_automs_vndr_data_file:s0
+/vendor/bin/automs_ip                                                            u:object_r:vendor_automs_ip_exec:s0
+/vendor/bin/automs_vlan1500_up\.sh                                               u:object_r:vendor_automs_vlan1500_up_exec:s0
 
 #DRM_SMMU
 /vendor/bin/init.drm.smmu.sh                                                     u:object_r:vendor_qti_drm_smmu_exec:s0

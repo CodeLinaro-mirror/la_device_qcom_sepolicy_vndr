@@ -1,0 +1,29 @@
+# Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
+# SPDX-License-Identifier: BSD-3-Clause-Clear
+
+# Domain for /vendor/bin/automs_vlan1500_up.sh, a vendor oneshot service that, via
+# /vendor/bin/automs_ip, brings eth1 up, creates VLAN 1500 (emac0.1500) on top of eth1,
+# brings emac0.1500 up, and assigns it an IPv4 address. No dependency on netutils_wrapper
+# or /system/bin/ip.
+type vendor_automs_vlan1500_up, domain;
+type vendor_automs_vlan1500_up_exec, vendor_file_type, exec_type, file_type;
+type vendor_automs_ip_exec, vendor_file_type, exec_type, file_type;
+
+init_daemon_domain(vendor_automs_vlan1500_up)
+
+# Run the shell + automs_ip in this same domain (no transition).
+allow vendor_automs_vlan1500_up vendor_toolbox_exec:file rx_file_perms;
+allow vendor_automs_vlan1500_up vendor_automs_ip_exec:file rx_file_perms;
+
+# ip link set eth1 up / ip link add ... vlan / ip link set emac0.1500 up / ip addr add
+# all go through netlink_route nlmsg_write + CAP_NET_ADMIN.
+allow vendor_automs_vlan1500_up self:capability { net_admin net_raw };
+allow vendor_automs_vlan1500_up self:netlink_route_socket { nlmsg_read nlmsg_write nlmsg_readpriv create_socket_perms_no_ioctl };
+allow vendor_automs_vlan1500_up kmsg_device:chr_file { write open };
+allow vendor_automs_vlan1500_up proc_net:file { write open read getattr };
+allow vendor_automs_vlan1500_up proc_net:dir search;
+
+# if_nametoindex() and iproute2-style fallbacks use ioctls on an AF_INET datagram socket.
+allow vendor_automs_vlan1500_up self:udp_socket { create ioctl };
+allowxperm vendor_automs_vlan1500_up self:udp_socket ioctl
+    { SIOCGIFFLAGS SIOCSIFFLAGS SIOCGIFINDEX };
