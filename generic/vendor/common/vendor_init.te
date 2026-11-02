@@ -79,6 +79,7 @@ get_prop(vendor_init, vendor_memory_min_free_kbytes)
 set_prop(vendor_init, system_prop)
 set_prop(vendor_init, vendor_usb_prop)
 set_prop(vendor_init, vendor_audio_prop)
+set_prop(vendor_init, audio_prop)
 #Enable radio properties setting
 set_prop(vendor_init, vendor_radio_prop)
 
@@ -139,3 +140,4 @@ set_prop(vendor_init, vendor_dynamic_sensor_prop)
 get_prop(vendor_init, bootanim_system_prop);
 allow vendor_init vendor_ipa_dev:file rw_file_perms;
 
+set_prop(vendor_init, vendor_iop_prop);
