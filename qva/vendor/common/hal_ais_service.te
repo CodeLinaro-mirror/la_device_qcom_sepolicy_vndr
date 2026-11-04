@@ -16,6 +16,8 @@ allow vendor_hal_ais_qti vendor_sysfs_kpi:file w_file_perms;
 allow vendor_hal_ais_qti self:capability sys_nice;
 allow vendor_hal_ais_qti vendor_dmabuf_system_heap_device:chr_file { read open ioctl};
 allow vendor_hal_ais_qti vendor_dmabuf_system_uncached_heap_device:chr_file { read open ioctl };
+allow vendor_hal_ais_qti vendor_camera_data_file:dir { r_dir_perms write add_name };
+allow vendor_hal_ais_qti vendor_camera_data_file:file create_file_perms;
 
 add_hwservice(vendor_hal_ais_qti, vendor_hal_ais_hwservice)
 add_service(vendor_hal_ais_qti, vendor_hal_ais_service)
