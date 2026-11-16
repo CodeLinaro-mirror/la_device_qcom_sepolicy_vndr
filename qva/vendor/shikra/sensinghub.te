@@ -1,0 +1,29 @@
+# Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
+# SPDX-License-Identifier: BSD-3-Clause-Clear
+
+# sns_com_port_i2c.c: open(O_RDWR), I2C_SLAVE, I2C_RDWR
+allow vendor_sensing_hub vendor_sensing_hub_i2c_device:chr_file rw_file_perms;
+
+# sns_gpio.c / sns_interrupt_configure.c: open(O_RDONLY), GPIO_V2_GET_LINE_IOCTL
+allow vendor_sensing_hub vendor_sensing_hub_gpio_device:chr_file r_file_perms;
+
+# sns_power_rail.c: open(O_RDWR), QSH_BRIDGE_IOC_REQUEST
+allow vendor_sensing_hub vendor_sensing_hub_qsh_bridge_device:chr_file rw_file_perms;
+
+# sns_hw_info.c: /proc/device-tree/model, rootparam/qcom,board_name
+allow vendor_sensing_hub vendor_sysfs_sensing_hub_hw_info:file r_file_perms;
+
+# sns_file.c: /mnt/vendor/persist/rfs/msm/lmcu/sensors/registry
+# fopen("w") temp file + rename() over target; no mkdir in code
+allow vendor_sensing_hub mnt_vendor_file:dir search;
+allow vendor_sensing_hub vendor_persist_rfs_file:dir search;
+allow vendor_sensing_hub vendor_sensing_hub_registry_file:dir rw_dir_perms;
+allow vendor_sensing_hub vendor_sensing_hub_registry_file:file create_file_perms;
+
+# MCU variant: rfs_access keeps serving the relabelled registry subtree
+allow vendor_rfs_access vendor_sensing_hub_registry_file:dir create_dir_perms;
+allow vendor_rfs_access vendor_sensing_hub_registry_file:file create_file_perms;
+
+# sns_linux_i2c_map.c: realpath(/sys/class/i2c-dev/i2c-N/device/of_node)
+# resolves through /sys/firmware/devicetree/base/soc to map SE -> adapter
+r_dir_file(vendor_sensing_hub, vendor_sysfs_devicetree_soc)

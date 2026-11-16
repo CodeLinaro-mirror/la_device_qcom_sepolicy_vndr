@@ -90,3 +90,6 @@ genfscon sysfs /devices/platform/soc/45e8000.pcie/wakeup u:object_r:sysfs_wakeup
 genfscon sysfs /devices/platform/soc/soc:qti,smmu-proxy/wakeup u:object_r:sysfs_wakeup:s0
 
 genfscon sysfs /devices/platform/soc/c800000.qcom,icnss/net u:object_r:sysfs_net:s0
+
+genfscon sysfs /firmware/devicetree/base/model u:object_r:vendor_sysfs_sensing_hub_hw_info:s0
+genfscon sysfs /firmware/devicetree/base/rootparam/qcom,board_name u:object_r:vendor_sysfs_sensing_hub_hw_info:s0

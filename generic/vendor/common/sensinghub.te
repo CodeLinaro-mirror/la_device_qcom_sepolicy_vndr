@@ -1,0 +1,22 @@
+# Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
+# SPDX-License-Identifier: BSD-3-Clause-Clear
+
+# APSS sensing-hub daemon (QSH on APSS), user system, started by init.
+# Target-specific device/file access lives in qva/vendor/<target>/sensinghub.te
+type vendor_sensing_hub, domain;
+type vendor_sensing_hub_exec, exec_type, vendor_file_type, file_type;
+
+init_daemon_domain(vendor_sensing_hub)
+
+# QMI service registration (qmi_csi_register_with_options) over QRTR
+allow vendor_sensing_hub self:qipcrtr_socket create_socket_perms_no_ioctl;
+
+# sns_pal_wakelock.c: /sys/power/wake_lock, wake_unlock (+ rc BLOCK_SUSPEND)
+wakelock_use(vendor_sensing_hub)
+
+# RT prio comes from "rlimit rtprio 30 30"; sched_setattr() probes CAP_SYS_NICE
+dontaudit vendor_sensing_hub self:capability sys_nice;
+
+# SoftSKU gate properties are read by the sensors HAL and the daemon
+get_prop(vendor_sensing_hub, vendor_sensinghub_prop)
+get_prop(hal_sensors_default, vendor_sensinghub_prop)

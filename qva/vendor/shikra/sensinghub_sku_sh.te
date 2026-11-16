@@ -1,0 +1,30 @@
+# Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
+# SPDX-License-Identifier: BSD-3-Clause-Clear
+
+# init.sensinghub.softsku.sh: disable sensing_hub on Shikra FP2 SoftSKU
+type vendor_sensinghub_sku_sh, domain;
+type vendor_sensinghub_sku_sh_exec, exec_type, vendor_file_type, file_type;
+
+init_daemon_domain(vendor_sensinghub_sku_sh)
+
+# "#! /vendor/bin/sh" interpreter
+allow vendor_sensinghub_sku_sh vendor_shell_exec:file rx_file_perms;
+
+# getprop/setprop (-> /vendor/bin/toolbox), od/tr (-> /vendor/bin/toybox_vendor)
+allow vendor_sensinghub_sku_sh vendor_toolbox_exec:file rx_file_perms;
+
+# [ -f ] + od on /proc/device-tree/qcom,softsku-id
+allow vendor_sensinghub_sku_sh vendor_sysfs_softsku_id:file r_file_perms;
+
+# setprop vendor.disable.sensinghub.daemon / vendor.enable.qsh.on.apps
+set_prop(vendor_sensinghub_sku_sh, vendor_sensinghub_prop)
+get_prop(vendor_sensinghub_sku_sh, vendor_sensinghub_prop)
+
+# vendor.sensinghub-softsku-sh runs with an explicit seclabel in the rc, so the
+# script runs as vendor_qti_init_shell
+set_prop(vendor_qti_init_shell, vendor_sensinghub_prop)
+get_prop(vendor_qti_init_shell, vendor_sensinghub_prop)
+
+# Only init, vendor_init and this script may set the SoftSKU gate
+neverallow { domain -init -vendor_init -vendor_qti_init_shell -vendor_sensinghub_sku_sh }
+    vendor_sensinghub_prop:property_service set;

@@ -150,3 +150,6 @@ vendor_restricted_prop(vendor_c2pa_start_prop)
 
 # Secure camera properties
 vendor_restricted_prop(vendor_secureprocessor_start_prop)
+
+# APSS sensing-hub SoftSKU gate
+vendor_internal_prop(vendor_sensinghub_prop)

@@ -49,6 +49,13 @@
 #senors glink dev node
 /dev/glinkpkt_lpaicp_qsh_1_.*   u:object_r:vendor_glink_lpaicp_qsh_device:s0
 
+# Sensing-hub access is limited to the configured APSS device nodes.
+^/dev/i2c-(6|8)$                u:object_r:vendor_sensing_hub_i2c_device:s0
+^/dev/gpiochip0$                u:object_r:vendor_sensing_hub_gpio_device:s0
+/dev/qsh_bridge            u:object_r:vendor_sensing_hub_qsh_bridge_device:s0
+/mnt/vendor/persist/rfs/msm/lmcu/sensors/registry(/.*)? u:object_r:vendor_sensing_hub_registry_file:s0
+/(vendor|system/vendor)/bin/init\.sensinghub\.softsku\.sh  u:object_r:vendor_sensinghub_sku_sh_exec:s0
+
 ###################################
 #audio
 /dev/aud_pasthru_modem                          u:object_r:vendor_agm_device:s0

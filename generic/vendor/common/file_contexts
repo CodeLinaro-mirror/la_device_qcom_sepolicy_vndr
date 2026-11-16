@@ -532,6 +532,7 @@
 /(vendor|system/vendor)/bin/sscrpcd                                 u:object_r:vendor_sensors_exec:s0
 /(vendor|system/vendor)/bin/lowirpcd                                u:object_r:vendor_lowirpcd_service_exec:s0
 /(vendor|system/vendor)/bin/sensors.qti                             u:object_r:vendor_sensors_exec:s0
+/(vendor|system/vendor)/bin/sensinghub                             u:object_r:vendor_sensing_hub_exec:s0
 
 # vendor_sysfs_graphics
 /sys/class/graphics/fb0/mdp/caps                                    u:object_r:vendor_sysfs_graphics:s0
@@ -677,6 +678,7 @@
 /(vendor|system/vendor)/bin/init\.qti\.qcv\.sh          u:object_r:vendor_qti_init_shell_exec:s0
 /(vendor|system/vendor)/bin/init\.qcrild\.sh        u:object_r:vendor_qti_init_shell_exec:s0
 /vendor/bin/init\.cdsprpcd\.softsku\.sh        u:object_r:vendor_qti_init_shell_exec:s0
+/vendor/bin/init\.sensinghub\.softsku\.sh        u:object_r:vendor_qti_init_shell_exec:s0
 
 #Limits sysfs node
 /sys/module/msm_isense_cdsp/data                        u:object_r:sysfs_thermal:s0
