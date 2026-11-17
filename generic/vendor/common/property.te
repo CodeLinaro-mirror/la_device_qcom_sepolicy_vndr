@@ -144,3 +144,8 @@ vendor_restricted_prop(vendor_trustedui_start_prop)
 
 # Secure camera properties
 vendor_restricted_prop(vendor_secureprocessor_start_prop)
+
+# C2PA properties
+vendor_restricted_prop(vendor_c2pa_listener_enabled_prop)
+vendor_restricted_prop(vendor_c2pa_listener_start_prop)
+vendor_restricted_prop(vendor_c2pa_start_prop)
