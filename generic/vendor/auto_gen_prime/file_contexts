@@ -11,6 +11,10 @@
 /sys/devices/platform/[0-9a-fA-F]+\.virtio-mmio/uevent  u:object_r:vendor_sysfs_virtio_uevent:s0
 /sys/devices/platform/[0-9a-fA-F]+\.virtio-mmio/drm(/.*)?  u:object_r:vendor_sysfs_virtio_drm:s0
 
+# Label the virtio-gpu uevent and drm nodes sysfs_gpu for Mesa/libdrm.
+/sys/devices/platform/(soc/[0-9a-fA-F]+\.virtio_regulator|vdevs/[0-9a-fA-F]+\.virtio)/uevent  u:object_r:sysfs_gpu:s0
+/sys/devices/platform/(soc/[0-9a-fA-F]+\.virtio_regulator|vdevs/[0-9a-fA-F]+\.virtio)/drm(/.*)?  u:object_r:sysfs_gpu:s0
+
 # Mesa/DRM entry points are loaded in-process by the graphics stack. Keep this
 # list explicit and limited to files installed in the LA Prime vendor image.
 /vendor/lib(64)?/libgallium_dri\.so  u:object_r:same_process_hal_file:s0
