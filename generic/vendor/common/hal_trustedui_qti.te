@@ -67,7 +67,7 @@ allow vendor_hal_trustedui_qti vendor_dmabuf_display_heap_device:chr_file r_file
 allow vendor_hal_trustedui_qti vendor_dmabuf_system_heap_device:chr_file r_file_perms;
 allow vendor_hal_trustedui_qti vendor_membuf_dev:chr_file r_file_perms;
 
-#AIDL service specific
+# AIDL service specific
 hal_attribute_service(vendor_hal_trustedui, vendor_hal_trustedui_aidl_service)
 
 # Allow read access to mink socket log files
@@ -80,3 +80,9 @@ set_prop(vendor_hal_trustedui_qti, vendor_trustedui_listener_enabled_prop)
 get_prop(vendor_hal_trustedui_qti, vendor_trustedui_listener_start_prop)
 get_prop(vendor_hal_trustedui_qti, vendor_trustedui_start_prop)
 
+# Allow AIDL based vendor_hal_trustedui_qti communication with servicemanager to terminate
+# service after usecase end.
+binder_call(vendor_hal_trustedui_qti, servicemanager)
+
+# Allow servicemanager to call vendor_hal_trustedui_qti for lazy hal lifecycle management
+binder_call(servicemanager, vendor_hal_trustedui_qti)

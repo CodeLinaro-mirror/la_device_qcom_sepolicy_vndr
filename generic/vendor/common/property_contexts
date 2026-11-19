@@ -175,3 +175,8 @@ vendor.trustedui.service_start            u:object_r:vendor_trustedui_start_prop
 
 # Secure camera properties for configuring process startup
 vendor.secureprocessor.service_start u:object_r:vendor_secureprocessor_start_prop:s0
+
+# C2PA properties for configuring process startup
+vendor.c2pa_listener.service_start   u:object_r:vendor_c2pa_listener_start_prop:s0
+vendor.c2pa_listener.service.enabled u:object_r:vendor_c2pa_listener_enabled_prop:s0
+vendor.c2pa.service_start            u:object_r:vendor_c2pa_start_prop:s0
