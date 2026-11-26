@@ -37,7 +37,9 @@ allow surfaceflinger vendor_sysfs_virtio_drm:lnk_file read;
 allow platform_app sysfs_gpu:dir search;
 
 # Allocator buffers are labeled memfd_file when memfd_class=1.
-allow { platform_app system_app } hal_graphics_allocator_default:memfd_file { map read write };
+starting_at_board_api(202604,
+  allow { platform_app system_app } hal_graphics_allocator_default:memfd_file { map read write };
+)
 
 # Third-party apps use the same DRM discovery path as platform clients.
 allow { appdomain -isolated_app_all } vendor_sysfs_virtio_drm:lnk_file read;
