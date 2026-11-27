@@ -33,3 +33,5 @@
 # qva/vendor/common/location_xtra_daemon.te - sepolicy rules in qva for location module - xtra-daemon
 
 get_prop(vendor_location_xtra_daemon, vendor_qms_prop)
+
+hal_client_domain(vendor_location_xtra_daemon, vendor_hal_cacertservice_qti)
