@@ -24,7 +24,10 @@ allow surfaceflinger sysfs_gpu:dir search;
 allow { appdomain -isolated_app_all } vendor_sysfs_virtio_drm:dir search;
 allow { appdomain -isolated_app_all } sysfs_gpu:dir search;
 allow system_app hal_graphics_allocator_default_tmpfs:file { map read write };
-allow system_server hal_graphics_allocator_default_tmpfs:file { read write };
+# map is needed for the gralloc metadata (reserved region) memfd: without it
+# mmap() fails in cros_gralloc_buffer::get_reserved_region() and system_server
+# (e.g. TaskSnapshot persistence) crashes in set_dataspace().
+allow system_server hal_graphics_allocator_default_tmpfs:file { map read write };
 
 # DRM discovery follows the stable class path to the generated VirtIO subtree.
 allow surfaceflinger vendor_sysfs_virtio_drm:dir r_dir_perms;
@@ -58,3 +61,12 @@ get_prop(platform_app, vendor_mesa_prop)
 
 allow system_app graphics_device:chr_file getattr;
 allow system_app sysfs_gpu:dir search;
+
+# The External Camera HAL maps output buffers with GraphicBufferMapper; it
+# must be able to find the AIDL allocator/mapper services, otherwise it aborts
+# with "gralloc-mapper is missing" when streaming starts.
+hal_client_domain(hal_camera_default, hal_graphics_allocator)
+# The HAL receives output buffers via requestStreamBuffers; the reply carries
+# each buffer's metadata reserved-region memfd. Without access,
+# binder rejects the whole reply (BR_FAILED_REPLY / EPERM).
+allow hal_camera_default hal_graphics_allocator_default_tmpfs:file { map read write };

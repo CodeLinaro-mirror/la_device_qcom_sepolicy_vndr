@@ -1,0 +1,8 @@
+# Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
+# SPDX-License-Identifier: BSD-3-Clause-Clear
+
+# External Camera HAL (AIDL V1) for virtio-camera.
+# Platform sepolicy only labels ICameraProvider/internal/0 and /virtual/0; without
+# this entry /external/0 falls back to default_android_service and the HAL's
+# addService() / cameraserver's find() are denied.
+android.hardware.camera.provider.ICameraProvider/external/0    u:object_r:hal_camera_service:s0
