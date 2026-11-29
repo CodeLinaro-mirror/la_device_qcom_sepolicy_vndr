@@ -28,3 +28,13 @@ userdebug_or_eng(`
   get_prop(vendor_hal_c2pa, vendor_mink_trace_prop)
 ')
 
+# Properties for configuring process startup
+set_prop(vendor_hal_c2pa_qti, vendor_c2pa_listener_enabled_prop)
+get_prop(vendor_hal_c2pa_qti, vendor_c2pa_listener_start_prop)
+get_prop(vendor_hal_c2pa_qti, vendor_c2pa_start_prop)
+
+# Allow AIDL based vendor_hal_c2pa communication with servicemanager
+binder_call(vendor_hal_c2pa_qti, servicemanager)
+
+# Allow servicemanager to call vendor_hal_c2pa for lazy hal lifecycle management
+binder_call(servicemanager, vendor_hal_c2pa_qti)
