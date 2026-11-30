@@ -44,6 +44,7 @@ userdebug_or_eng(`
   allow vendor_usta_app vendor_xdsp_device:chr_file r_file_perms;
   allow vendor_usta_app vendor_sensors_vendor_data_file:dir create_dir_perms;
   allow vendor_usta_app vendor_sensors_vendor_data_file:file create_file_perms;
+  allow vendor_usta_app vendor_sysfs_softsku_id:file { open read getattr };
 ')
 
 allow vendor_usta_app {
