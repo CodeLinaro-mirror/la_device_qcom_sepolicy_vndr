@@ -220,3 +220,7 @@ genfscon sysfs /devices/platform/soc/23000000.qcom,ethernet/net/eth0/operstate  
 genfscon sysfs /devices/platform/soc/23000000.qcom,ethernet/net/eth1/operstate  u:object_r:vendor_emac_state:s0
 
 genfscon sysfs /kernel/boot_kpi/kpi_values                  u:object_r:vendor_sysfs_kpi:s0
+
+# system suspend wakeup nodes
+genfscon sysfs /devices/platform/soc/1c600000.qcom,cnss-qca-converged0/wakeup u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/soc/1c00000.qcom,pcie/pci0004:00/0004:00:00.0/0004:01:00.0/mhi_1101_04.01.00/wakeup u:object_r:sysfs_wakeup:s0
