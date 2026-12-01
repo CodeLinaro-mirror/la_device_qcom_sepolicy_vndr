@@ -58,3 +58,5 @@ binder_call(vendor_hal_umd_qti, hal_camera_default);
 allow vendor_hal_umd_qti vendor_hal_umd_qti_service:service_manager add;
 
 allow vendor_hal_umd_qti device:dir { read watch };
+
+binder_call(vendor_hal_umd_qti, platform_app);
