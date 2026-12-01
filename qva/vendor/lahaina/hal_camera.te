@@ -11,3 +11,5 @@ get_prop(hal_camera_default, vendor_audio_prop)
 
 # Allow camera AEC code to read its vendor IR/ALS configuration.
 get_prop(hal_camera_default, vendor_camera_aec_als_prop)
+
+get_prop(hal_camera_default, camera_config_prop)
