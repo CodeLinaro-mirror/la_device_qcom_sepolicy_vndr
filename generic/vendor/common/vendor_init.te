@@ -81,7 +81,6 @@ set_prop(vendor_init, vendor_usb_prop)
 set_prop(vendor_init, vendor_audio_prop)
 set_prop(vendor_init, vendor_audio_cape_prop)
 set_prop(vendor_init, audio_prop)
-
 #Enable radio properties setting
 set_prop(vendor_init, vendor_radio_prop)
 
