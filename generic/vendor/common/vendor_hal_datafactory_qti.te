@@ -1,0 +1,9 @@
+# Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
+# SPDX-License-Identifier: BSD-3-Clause-Clear
+
+#These are specific to HIDL interface
+binder_call(vendor_hal_datafactory_qti_client, vendor_hal_datafactory_qti_server)
+binder_call(vendor_hal_datafactory_qti_server, vendor_hal_datafactory_qti_client)
+hal_attribute_hwservice(vendor_hal_datafactory_qti, vendor_hal_datafactory_hwservice)
+
+hal_attribute_service(vendor_hal_datafactory_qti, vendor_hal_factory_aidlservice)
