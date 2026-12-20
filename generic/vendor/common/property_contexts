@@ -44,6 +44,7 @@ ro.vendor.sensors.         u:object_r:vendor_sensors_prop:s0
 vendor.sensinghub.softsku.checked   u:object_r:vendor_sensinghub_prop:s0 exact bool
 vendor.disable.sensinghub.daemon    u:object_r:vendor_sensinghub_prop:s0 exact int
 vendor.enable.qsh.on.apps           u:object_r:vendor_sensinghub_prop:s0 exact bool
+persist.vendor.qsh.enable           u:object_r:vendor_sensinghub_prop:s0 exact int
 vendor.audio.              u:object_r:vendor_audio_prop:s0
 vendor.audio.ssr.trigger   u:object_r:vendor_audio_ssr_prop:s0
 vendor.audio.hal.stubmode  u:object_r:vendor_audio_stub_prop:s0
